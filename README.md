@@ -1,5 +1,7 @@
 # SB-496 throwaway image editor prototype
 
+**Live demo:** https://samkuo-stickybeak.github.io/ImageEditorPrototype/
+
 Client-side discovery demo for [SB-496](https://linear.app/stickybeak/issue/SB-496/app-discovery-image-editing-approach). **Not** production code.
 
 ## Approach
@@ -48,8 +50,7 @@ Open the printed URL, upload any image (or the stress fixture). For blur: drag t
 
 Push to `main` runs `.github/workflows/deploy.yml` (build → Pages).
 
-1. Repo **Settings → Pages → Build and deployment → Source**: **GitHub Actions**
-2. Site: https://samkuo-stickybeak.github.io/ImageEditorPrototype/
+Repo **Settings → Pages → Build and deployment → Source**: **GitHub Actions**.
 
 Local preview of the production build:
 
