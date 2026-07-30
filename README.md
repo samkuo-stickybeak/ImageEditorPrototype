@@ -15,10 +15,10 @@ Done:
 - Rotate ±90°
 - Zoom as crop-internal slider (`zoom` → `croppedAreaPixels`)
 - **Reset** → session entry baseline (single baseline, not edit stack)
-- **Apply** → destructive crop+rotate bake-in; output **PNG or JPEG matching source**; becomes new media asset; shows export ms
+- **Apply** → **joint** path: `getCroppedImg(baseline, croppedAreaPixels, rotation)` (rotate then extract crop in one pass); destructive bake-in; output **PNG or JPEG matching source**; becomes new media asset; shows export ms
 - **Cancel** → discard unapplied changes (no confirm modal); media asset unchanged
 - **Re-edit** → opens from current asset; Reset baseline = that entry version
-- **Transform order lab** → crop→rotate vs rotate→crop vs joint official export (fixed center 50% +90°); zoom not in matrix
+- **Transform order lab** → crop→rotate vs rotate→crop vs **joint** (same as Apply); fixed center 50% +90°; zoom not in matrix
 - **Blur spike (A)** — see below
 
 ### Blur spike（Approach A）
@@ -50,14 +50,14 @@ Open the printed URL, upload any image (or the stress fixture). For blur: drag t
 | Action | Behaviour |
 |--------|-----------|
 | Reset | Clear draft controls; image stays session baseline |
-| Apply | `getCroppedImg` (rotate then crop) → new asset (mime matches source); close editor |
+| Apply | **joint** — `getCroppedImg` with live `croppedAreaPixels` + `rotation` (one pass: rotate then extract crop) → new asset (mime matches source); close editor. Not sequential crop→rotate / rotate→crop |
 | Cancel | Discard draft; leave current asset as-is (no modal) |
 | Re-edit | Baseline = current asset |
 | Blur spike | Lab-only bake-in on current asset / baseline; does **not** change media asset |
 
 ## Notes
 
-- Zoom is **not** a separate post-crop scale; it is part of crop geometry (see `notes/research.md`).
+- Zoom is **not** a separate post-crop scale; it is part of crop geometry (see accompanying `RECOMMENDATION.md` §4).
 - Object URLs are revoked on replace / unmount.
-- Transform-order + blur spike findings belong in `RECOMMENDATION.md` (Phase 3).
+- Transform-order + blur spike + large-image timings: accompanying `RECOMMENDATION.md` §§4–6.
 - Shared mime helper: `exportMimeFromSource` in `src/utils.ts`.
