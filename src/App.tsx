@@ -252,7 +252,9 @@ export default function App() {
         result.jointUrl,
       ]
       setOrderResult(result)
-      setStatusNote('Transform-order lab finished — compare the three previews.')
+      setStatusNote(
+        'Transform-order lab finished — crop→rotate should differ from rotate→crop; joint should match rotate→crop.',
+      )
     } catch (error) {
       console.error(error)
       alert('Order lab failed. See console.')

@@ -1,31 +1,49 @@
 import {
   blobToObjectUrl,
-  centerSquareCrop,
+  dimsAfterRotation,
   getCroppedImg,
   getCropThenRotateImg,
   rotateBlob,
+  topLeftSquareCrop,
 } from './cropImage'
 import type { Asset, OrderLabResult } from './types'
 
 /** Lab-only fixed rotate; independent of editor rotate controls. */
 const ORDER_ROTATION = 90
-/** Center square as fraction of the shorter side. */
+/** Top-left square as fraction of the shorter side. */
 const ORDER_CROP_RATIO = 0.5
 
 /**
- * Fixed geometry comparison:
- * crop→rotate vs rotate→crop vs joint official export.
+ * Fixed geometry comparison (top-left 50% square +90°):
+ * - crop→rotate vs rotate→crop — order changes which pixels you get
+ * - joint — official getCroppedImg with crop rect in *rotated* space
+ *   (same contract as Apply / react-easy-crop). Should match rotate→crop
+ *   visually; usually faster (one pass).
  * Zoom omitted — Phase 0: zoom ⊂ crop geometry.
  */
 export async function runTransformOrderLab(
   source: Asset,
 ): Promise<OrderLabResult> {
-  const crop0 = centerSquareCrop(source.width, source.height, ORDER_CROP_RATIO)
+  const cropOnSource = topLeftSquareCrop(
+    source.width,
+    source.height,
+    ORDER_CROP_RATIO,
+  )
+  const rotatedDims = dimsAfterRotation(
+    source.width,
+    source.height,
+    ORDER_ROTATION,
+  )
+  const cropOnRotated = topLeftSquareCrop(
+    rotatedDims.width,
+    rotatedDims.height,
+    ORDER_CROP_RATIO,
+  )
 
   const tA0 = performance.now()
   const cropThenRotateBlob = await getCropThenRotateImg(
     source.src,
-    crop0,
+    cropOnSource,
     ORDER_ROTATION,
   )
   const cropThenRotateMs = Math.round(performance.now() - tA0)
@@ -33,21 +51,25 @@ export async function runTransformOrderLab(
   const tB0 = performance.now()
   const rotatedFull = await rotateBlob(source.blob, ORDER_ROTATION)
   const rotatedMeta = await blobToObjectUrl(rotatedFull)
-  const cropOnRotated = centerSquareCrop(
-    rotatedMeta.width,
-    rotatedMeta.height,
-    ORDER_CROP_RATIO,
-  )
   const rotateThenCropBlob = await getCroppedImg(
     rotatedMeta.url,
-    cropOnRotated,
+    topLeftSquareCrop(
+      rotatedMeta.width,
+      rotatedMeta.height,
+      ORDER_CROP_RATIO,
+    ),
     0,
   )
   const rotateThenCropMs = Math.round(performance.now() - tB0)
   URL.revokeObjectURL(rotatedMeta.url)
 
   const tC0 = performance.now()
-  const jointBlob = await getCroppedImg(source.src, crop0, ORDER_ROTATION)
+  // Crop rect is in rotated media space — same contract as Apply.
+  const jointBlob = await getCroppedImg(
+    source.src,
+    cropOnRotated,
+    ORDER_ROTATION,
+  )
   const jointMs = Math.round(performance.now() - tC0)
 
   const a = await blobToObjectUrl(cropThenRotateBlob)
@@ -62,6 +84,6 @@ export async function runTransformOrderLab(
     rotateThenCropMs,
     jointMs,
     note:
-      'Center 50% square +90°. crop→rotate vs rotate→crop differ (content / dimensions). Joint = official getCroppedImg one pass (rotate then extract crop) — same path as Apply. Zoom not in this matrix (⊂ crop geometry).',
+      'Top-left 50% square +90°. crop→rotate ≠ rotate→crop (order changes pixels). Joint uses rotated-space crop rect (same contract as Apply) → should match rotate→crop; one-pass. Zoom not in this matrix (⊂ crop geometry).',
   }
 }

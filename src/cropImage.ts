@@ -25,7 +25,7 @@ function rotateSize(width: number, height: number, rotation: number) {
 /**
  * Official react-easy-crop output pattern: rotate full image, then extract crop.
  * croppedAreaPixels are in the rotated media coordinate space.
- * Prototype Apply uses this joint path (same as Transform order lab “joint”).
+ * Prototype Apply uses this joint path (same helper as Transform order lab “joint”).
  */
 export async function getCroppedImg(
   imageSrc: string,
@@ -124,6 +124,27 @@ export function centerSquareCrop(width: number, height: number, ratio = 0.5): Ar
     width: side,
     height: side,
   }
+}
+
+/** Top-left square covering `ratio` of the shorter side (order-lab fixed geometry). */
+export function topLeftSquareCrop(
+  width: number,
+  height: number,
+  ratio = 0.5,
+): Area {
+  const side = Math.min(width, height) * ratio
+  return { x: 0, y: 0, width: side, height: side }
+}
+
+/** Canvas size after ±90° / 180° bake-in (multiples of 90). */
+export function dimsAfterRotation(
+  width: number,
+  height: number,
+  rotation: number,
+): { width: number; height: number } {
+  const normalized = ((rotation % 360) + 360) % 360
+  const swap = normalized === 90 || normalized === 270
+  return swap ? { width: height, height: width } : { width, height }
 }
 
 function canvasToBlob(canvas: HTMLCanvasElement, mimeType: string): Promise<Blob> {

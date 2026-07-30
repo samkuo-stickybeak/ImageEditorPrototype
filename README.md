@@ -20,7 +20,7 @@ Done:
 - **Apply** → **joint** path: `getCroppedImg(baseline, croppedAreaPixels, rotation)` (rotate then extract crop in one pass); destructive bake-in; output **PNG or JPEG matching source**; becomes new media asset; shows export ms
 - **Cancel** → discard unapplied changes (no confirm modal); media asset unchanged
 - **Re-edit** → opens from current asset; Reset baseline = that entry version
-- **Transform order lab** → crop→rotate vs rotate→crop vs **joint** (same as Apply); fixed center 50% +90°; zoom not in matrix
+- **Transform order lab** → crop→rotate vs rotate→crop vs **joint**; fixed **top-left** 50% +90°; joint crop rect in rotated space (= Apply contract); zoom not in matrix
 - **Blur spike (A)** — see below
 
 ### Blur spike（Approach A）
