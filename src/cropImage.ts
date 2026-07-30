@@ -25,6 +25,7 @@ function rotateSize(width: number, height: number, rotation: number) {
 /**
  * Official react-easy-crop output pattern: rotate full image, then extract crop.
  * croppedAreaPixels are in the rotated media coordinate space.
+ * Prototype Apply uses this joint path (same as Transform order lab “joint”).
  */
 export async function getCroppedImg(
   imageSrc: string,

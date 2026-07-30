@@ -19,8 +19,10 @@ export function TransformOrderLab({
       <p className="hint">
         Fixed center 50% square +90°. Compares sequential{' '}
         <strong>crop→rotate</strong> vs <strong>rotate→crop</strong> vs{' '}
-        <strong>joint</strong> official export (rotate then extract crop). No
-        separate zoom-order matrix (Phase 0).
+        <strong>joint</strong> official export (rotate then extract crop).{' '}
+        <strong>Apply uses joint</strong> — same{' '}
+        <code>getCroppedImg</code> path as the third column. No separate
+        zoom-order matrix (Phase 0).
       </p>
       <div className="button-row">
         <button type="button" disabled={busy || !canRun} onClick={onRun}>
@@ -43,7 +45,9 @@ export function TransformOrderLab({
           </figure>
           <figure>
             <img src={result.jointUrl} alt="joint official export" />
-            <figcaption>joint (official) · {result.jointMs} ms</figcaption>
+            <figcaption>
+              joint (official = Apply) · {result.jointMs} ms
+            </figcaption>
           </figure>
         </div>
       )}

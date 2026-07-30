@@ -216,7 +216,7 @@ export default function App() {
       setEditorOpen(false)
       resetDraftControls()
       setStatusNote(
-        `Apply: baked crop+rotate into new ${formatLabel} (${formatBytes(blob.size)}, ${width}×${height}, ${ms} ms). Re-edit will start from this version.`,
+        `Apply (joint): baked crop+rotate via getCroppedImg into new ${formatLabel} (${formatBytes(blob.size)}, ${width}×${height}, ${ms} ms). Re-edit will start from this version.`,
       )
     } catch (error) {
       console.error(error)

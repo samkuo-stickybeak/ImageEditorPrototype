@@ -54,8 +54,11 @@ export function LifecyclePanel({
           for this open), not an edit stack.
         </li>
         <li>
-          <strong>Apply</strong> — destructive bake-in (PNG or JPEG matching
-          source); becomes new media asset. Next re-edit baseline = that asset.
+          <strong>Apply</strong> — <strong>joint</strong> official export (
+          <code>getCroppedImg</code>: rotate then extract{' '}
+          <code>croppedAreaPixels</code> in one pass). Destructive bake-in
+          (PNG or JPEG matching source); becomes new media asset. Next re-edit
+          baseline = that asset. Not sequential crop→rotate / rotate→crop.
         </li>
         <li>
           <strong>Cancel</strong> — discard unapplied changes (no modal here).

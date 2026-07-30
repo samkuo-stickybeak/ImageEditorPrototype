@@ -62,6 +62,6 @@ export async function runTransformOrderLab(
     rotateThenCropMs,
     jointMs,
     note:
-      'Center 50% square +90°. crop→rotate vs rotate→crop differ (content / dimensions). Joint official path = rotate-then-extract crop in one pass (matches UI combined state). Zoom not in this matrix (⊂ crop geometry).',
+      'Center 50% square +90°. crop→rotate vs rotate→crop differ (content / dimensions). Joint = official getCroppedImg one pass (rotate then extract crop) — same path as Apply. Zoom not in this matrix (⊂ crop geometry).',
   }
 }
