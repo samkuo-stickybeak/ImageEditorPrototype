@@ -37,13 +37,26 @@ Code: `src/regionBlur.ts`, `src/components/BlurLab.tsx`, `src/components/BlurReg
 ## Run
 
 ```bash
-cd prototype
 npm install
 npm run fixture   # optional: writes public/fixtures/stress-6000.png (~6000×6000)
 npm run dev
 ```
 
 Open the printed URL, upload any image (or the stress fixture). For blur: drag the square, then **Run region blur bake-in**.
+
+## Deploy (GitHub Pages)
+
+Push to `main` runs `.github/workflows/deploy.yml` (build → Pages).
+
+1. Repo **Settings → Pages → Build and deployment → Source**: **GitHub Actions**
+2. Site: https://samkuo-stickybeak.github.io/ImageEditorPrototype/
+
+Local preview of the production build:
+
+```bash
+npm run build
+npm run preview
+```
 
 ## Session semantics (prototype)
 
