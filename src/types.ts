@@ -2,6 +2,9 @@ import type { Area } from 'react-easy-crop'
 
 export type AspectPreset = 'freeform' | '1:1' | '4:3' | '16:9'
 
+/** Prototype pane tabs — UI only; shared crop/zoom/rotation state. */
+export type EditorPane = 'crop' | 'zoomRotate'
+
 export type Asset = {
   src: string
   blob: Blob

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Cropper, { type Area, type MediaSize, type Point, type Size } from 'react-easy-crop'
-import type { AspectPreset, Asset } from '../types'
+import type { AspectPreset, Asset, EditorPane } from '../types'
 import { fitCropSize } from '../cropResize'
 import { ASPECT_OPTIONS, MAX_ZOOM, MIN_ZOOM } from '../utils'
 import { CropCornerHandles } from './CropCornerHandles'
@@ -41,8 +41,10 @@ export function EditorStage({
 }: EditorStageProps) {
   const stageRef = useRef<HTMLDivElement>(null)
   const [containerSize, setContainerSize] = useState({ width: 0, height: 0 })
+  const [pane, setPane] = useState<EditorPane>('crop')
   const isFreeform = aspectPreset === 'freeform'
   const aspect = ASPECT_OPTIONS.find((o) => o.id === aspectPreset)?.value
+  const zoomLocked = pane === 'crop'
 
   const measureContainer = useCallback(() => {
     const el = stageRef.current
@@ -120,6 +122,14 @@ export function EditorStage({
     [onCropChange, onCropSizeChange],
   )
 
+  const handleZoomChange = useCallback(
+    (next: number) => {
+      if (zoomLocked) return
+      onZoomChange(next)
+    },
+    [onZoomChange, zoomLocked],
+  )
+
   return (
     <>
       <div className="crop-stage" ref={stageRef}>
@@ -136,16 +146,18 @@ export function EditorStage({
               : (aspect ?? 1)
           }
           cropSize={isFreeform && cropSize ? cropSize : undefined}
-          minZoom={MIN_ZOOM}
-          maxZoom={MAX_ZOOM}
+          minZoom={zoomLocked ? zoom : MIN_ZOOM}
+          maxZoom={zoomLocked ? zoom : MAX_ZOOM}
+          zoomWithScroll={!zoomLocked}
           showGrid
           onCropChange={onCropChange}
-          onZoomChange={onZoomChange}
+          onZoomChange={handleZoomChange}
           onRotationChange={onRotationChange}
           onCropComplete={onCropComplete}
           onMediaLoaded={onMediaLoaded}
         />
-        {isFreeform &&
+        {pane === 'crop' &&
+          isFreeform &&
           cropSize &&
           containerSize.width > 0 &&
           containerSize.height > 0 && (
@@ -160,10 +172,12 @@ export function EditorStage({
       </div>
 
       <EditorControls
+        pane={pane}
         aspectPreset={aspectPreset}
         rotation={rotation}
         zoom={zoom}
         croppedAreaPixels={croppedAreaPixels}
+        onPaneChange={setPane}
         onAspectChange={handleAspectChange}
         onRotateBy={onRotateBy}
         onZoomChange={onZoomChange}

@@ -164,6 +164,37 @@
   gap: 1rem;
 }
 
+.editor-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid #e2e0db;
+}
+
+.editor-tabs button {
+  appearance: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: #555;
+  border-radius: 0;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.editor-tabs button:hover {
+  color: #1a1a1a;
+  background: #faf9f7;
+}
+
+.editor-tabs button.active {
+  color: #1a1a1a;
+  border-bottom-color: #1a1a1a;
+  background: transparent;
+}
+
 .control-group {
   display: flex;
   flex-direction: column;
