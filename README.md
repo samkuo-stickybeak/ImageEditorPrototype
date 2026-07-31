@@ -8,7 +8,7 @@ Client-side discovery demo for [SB-496](https://linear.app/stickybeak/issue/SB-4
 
 **A — `react-easy-crop`**: crop UI with zoom + rotation props; export is app-owned canvas (`src/cropImage.ts`). Region blur spike uses Canvas2D (`src/regionBlur.ts`) + CSS live preview — **not** a product blur pane.
 
-## Current slice（Phase 2）
+## Current slice
 
 Done:
 
@@ -16,6 +16,7 @@ Done:
 - Crop freeform + presets `1:1` / `4:3` / `16:9`（freeform: **corner-handle resize** via controlled `cropSize` + pan compensation）
 - Rotate ±90°
 - Zoom as crop-internal slider (`zoom` → `croppedAreaPixels`)
+- **Edit panes** → Crop vs Zoom & rotate tabs (shared draft state; Crop locks zoom: scroll / pinch / slider)
 - **Reset** → session entry baseline (single baseline, not edit stack)
 - **Apply** → **joint** path: `getCroppedImg(baseline, croppedAreaPixels, rotation)` (rotate then extract crop in one pass); destructive bake-in; output **PNG or JPEG matching source**; becomes new media asset; shows export ms
 - **Cancel** → discard unapplied changes (no confirm modal); media asset unchanged
@@ -46,18 +47,6 @@ npm run dev
 
 Open the printed URL, upload any image (or the stress fixture). For blur: drag the square, then **Run region blur bake-in**.
 
-## Deploy (GitHub Pages)
-
-Push to `main` runs `.github/workflows/deploy.yml` (build → Pages).
-
-Repo **Settings → Pages → Build and deployment → Source**: **GitHub Actions**.
-
-Local preview of the production build:
-
-```bash
-npm run build
-npm run preview
-```
 
 ## Session semantics (prototype)
 
@@ -71,7 +60,7 @@ npm run preview
 
 ## Notes
 
-- Zoom is **not** a separate post-crop scale; it is part of crop geometry (see accompanying `RECOMMENDATION.md` §4).
+- **Zoom geometry vs UI panes:** Export-wise, zoom is **not** a separate post-crop scale — it only changes which source pixels land in `croppedAreaPixels` (crop geometry; see accompanying `RECOMMENDATION.md` §4). The **Crop** / **Zoom & rotate** tabs are **UI-only**: same shared draft (`crop` / `zoom` / `rotation` / aspect); switching panes remembers image state; Crop pane merely hides/locks zoom controls (scroll / pinch / slider).
 - Object URLs are revoked on replace / unmount.
 - Transform-order + blur spike + large-image timings: accompanying `RECOMMENDATION.md` §§4–6.
 - Shared mime helper: `exportMimeFromSource` in `src/utils.ts`.
