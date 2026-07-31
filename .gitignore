@@ -13,7 +13,6 @@ dist-ssr
 *.local
 
 # Generated stress fixture (~4MB / 6000²) — run `npm run fixture`
-public/fixtures/*.png
 !public/fixtures/.gitkeep
 
 # Editor directories and files

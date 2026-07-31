@@ -297,7 +297,7 @@ export default function App() {
       <header className="header">
         <h1>SB-496 image editor prototype</h1>
         <p className="subtitle">
-          Approach A · <code>react-easy-crop</code> · Phase 2: lifecycle +
+          Approach A · <code>react-easy-crop</code> · lifecycle +
           crop↔rotate + blur spike
         </p>
       </header>
@@ -362,10 +362,6 @@ export default function App() {
         onRun={handleBlurLab}
       />
 
-      <footer className="footer">
-        Phase 2 complete for A path. Cancel = discard unapplied changes (no
-        modal). Fabric blur spike only if A fails on ~6000².
-      </footer>
     </div>
   )
 }
